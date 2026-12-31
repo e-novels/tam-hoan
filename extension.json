@@ -22,18 +22,60 @@
   "keywords": [
     "e-novels",
     "scraper",
+    "tam-hoan",
+    "tamhoan",
+    "truyen-chu",
     "typescript"
   ],
   "permissions": [
     "network",
-    "reader"
+    "reader",
+    "storage"
   ],
   "network": {
     "allowedHosts": [
-      "truyen.tamhoan.com"
+      "truyen.tamhoan.com",
+      "tamhoan.com",
+      "images.weserv.nl"
     ]
   },
   "contributes": {
+    "settings": {
+      "fields": [
+        {
+          "id": "username",
+          "type": "text",
+          "label": "Tài khoản Tầm Hoan",
+          "placeholder": "Nhập tên đăng nhập"
+        },
+        {
+          "id": "password",
+          "type": "password",
+          "label": "Mật khẩu Tầm Hoan",
+          "placeholder": "••••••••"
+        }
+      ],
+      "actions": [
+        {
+          "id": "loginAndCheckConnection",
+          "label": "Đăng nhập & Kiểm tra kết nối",
+          "fields": [
+            "username",
+            "password"
+          ],
+          "style": "primary"
+        },
+        {
+          "id": "checkConnectionAction",
+          "label": "Kiểm tra đăng nhập",
+          "style": "default"
+        },
+        {
+          "id": "clearSession",
+          "label": "Đăng xuất & Xóa Session"
+        }
+      ]
+    },
     "scraper": {
       "name": "Tầm Hoan",
       "description": "Tìm kiếm và đọc truyện từ Tầm Hoan (truyen.tamhoan.com).",
@@ -45,15 +87,101 @@
       "capabilities": [
         "search",
         "getBookDetail",
-        "getChapter"
+        "getChapter",
+        "getFilterOptions",
+        "getComments",
+        "download"
       ],
       "search": {
-        "pageSize": 20,
+        "pageSize": 28,
         "fields": [
           {
             "id": "query",
             "type": "text",
-            "label": "Search"
+            "label": "Từ khóa / Tên truyện"
+          },
+          {
+            "id": "author",
+            "type": "text",
+            "label": "Tác giả"
+          },
+          {
+            "id": "category",
+            "type": "multi-select",
+            "label": "Thể loại",
+            "optionsMethod": "getFilterOptions"
+          },
+          {
+            "id": "count",
+            "type": "select",
+            "label": "Số chương",
+            "defaultValue": "",
+            "options": [
+              {
+                "label": "Tất cả",
+                "value": ""
+              },
+              {
+                "label": "< 200 chương",
+                "value": "0"
+              },
+              {
+                "label": "> 200 chương",
+                "value": "200"
+              },
+              {
+                "label": "> 500 chương",
+                "value": "500"
+              },
+              {
+                "label": "> 1,000 chương",
+                "value": "1000"
+              },
+              {
+                "label": "> 2,000 chương",
+                "value": "2000"
+              },
+              {
+                "label": "> 3,000 chương",
+                "value": "3000"
+              }
+            ]
+          },
+          {
+            "id": "status",
+            "type": "select",
+            "label": "Trạng thái",
+            "defaultValue": "",
+            "options": [
+              {
+                "label": "Tất cả",
+                "value": ""
+              },
+              {
+                "label": "Hoàn thành",
+                "value": "Hoàn thành"
+              },
+              {
+                "label": "Đang ra",
+                "value": "Đang ra"
+              }
+            ]
+          },
+          {
+            "id": "order",
+            "type": "select",
+            "label": "Sắp xếp",
+            "defaultValue": "view",
+            "options": [
+              {
+                "label": "Xem nhiều",
+                "value": "view"
+              },
+              {
+                "label": "Mới nhất",
+                "value": "id"
+              }
+            ]
           }
         ]
       }

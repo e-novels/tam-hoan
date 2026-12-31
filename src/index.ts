@@ -1,63 +1,26 @@
-import { initExtensionApi, logger } from './utilities'
-import { activateScraper } from './scraper'
-
-export { extractArticleParagraphs, stripHtmlText } from './scraper/html'
-export { tamHoanClient, TamHoanClient, buildEndpointUrl } from './scraper/client'
-export {
-  isValidImageUrl,
-  normalizeImageUrl,
-  resolveUrl,
-  toProxyImageUrl,
-  extractImageSrc,
-  fetchImageAsAssetUrl,
-  fetchImageAsDataUrl,
-  proxyBookImages
-} from './scraper/image'
-export {
-  extractCsrfToken,
-  parseConnectionState,
-  fetchCsrfTokenAndSession,
-  loadStoredSession,
-  saveSessionCookies,
-  checkConnection,
+import { initExtensionApi, logger, settings } from './utilities'
+import {
+  activateScraper,
   checkConnectionAction,
-  login,
   clearSession,
-  ensureAuthenticatedSession,
+  loadStoredSession,
   loginAndCheckConnection
-} from './scraper/auth'
-export {
-  TAMHOAN_CATEGORIES,
-  parseCategoriesFromHtml,
-  getFilterOptions,
-  parseSearchResultsHtml,
-  executeSearch
-} from './scraper/search'
-export {
-  CHAPTERS_PER_VOLUME,
-  parseInteger,
-  extractBookSlug,
-  resolveBookUrl,
-  saveStoryId,
-  getCachedStoryId,
-  formatChapterTitle,
-  extractChapterNumberFromTitle,
-  groupChaptersIntoVolumes,
-  parseBookDetailHtml,
-  mapMobileChaptersToVolumes,
-  fetchBookDetail
-} from './scraper/bookDetail'
-export {
-  resolveChapterUrl,
-  parseChapterHtml,
-  convertChapterImagesToAssetUrl,
-  fetchChapter
-} from './scraper/chapter'
+} from './scraper'
+
+export * from './scraper'
 export * from './utilities'
 
 export async function activate(novel: NovelExtensionApi): Promise<void> {
   initExtensionApi(novel)
   await activateScraper(novel)
+  await loadStoredSession()
+  if (novel.settings && typeof novel.settings.register === 'function') {
+    await settings.register({
+      loginAndCheckConnection,
+      checkConnectionAction,
+      clearSession
+    })
+  }
   await logger.info(`Activated ${novel.extension.id}`)
 }
 
