@@ -1,9 +1,9 @@
 {
-  "name": "example-extension",
-  "displayName": "Example Extension",
-  "publisher": "your-publisher",
+  "name": "tam-hoan",
+  "displayName": "Tầm Hoan",
+  "publisher": "tam-hoan",
   "version": "0.1.0",
-  "description": "A fixture-backed template for e-novels scraper or theme extensions.",
+  "description": "Tìm kiếm và đọc truyện từ Tầm Hoan (truyen.tamhoan.com).",
   "starter": {
     "kind": "scraper"
   },
@@ -22,8 +22,6 @@
   "keywords": [
     "e-novels",
     "scraper",
-    "theme",
-    "template",
     "typescript"
   ],
   "permissions": [
@@ -32,17 +30,17 @@
   ],
   "network": {
     "allowedHosts": [
-      "example.com"
+      "truyen.tamhoan.com"
     ]
   },
   "contributes": {
     "scraper": {
-      "name": "Example Site",
-      "description": "Replace the placeholder routes and mappers with a source you are allowed to access.",
+      "name": "Tầm Hoan",
+      "description": "Tìm kiếm và đọc truyện từ Tầm Hoan (truyen.tamhoan.com).",
       "version": 2,
       "site": {
-        "name": "Example Site",
-        "baseUrl": "https://example.com"
+        "name": "Tầm Hoan",
+        "baseUrl": "https://truyen.tamhoan.com"
       },
       "capabilities": [
         "search",
