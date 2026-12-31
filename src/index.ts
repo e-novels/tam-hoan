@@ -26,6 +26,33 @@ export {
   ensureAuthenticatedSession,
   loginAndCheckConnection
 } from './scraper/auth'
+export {
+  TAMHOAN_CATEGORIES,
+  parseCategoriesFromHtml,
+  getFilterOptions,
+  parseSearchResultsHtml,
+  executeSearch
+} from './scraper/search'
+export {
+  CHAPTERS_PER_VOLUME,
+  parseInteger,
+  extractBookSlug,
+  resolveBookUrl,
+  saveStoryId,
+  getCachedStoryId,
+  formatChapterTitle,
+  extractChapterNumberFromTitle,
+  groupChaptersIntoVolumes,
+  parseBookDetailHtml,
+  mapMobileChaptersToVolumes,
+  fetchBookDetail
+} from './scraper/bookDetail'
+export {
+  resolveChapterUrl,
+  parseChapterHtml,
+  convertChapterImagesToAssetUrl,
+  fetchChapter
+} from './scraper/chapter'
 export * from './utilities'
 
 export async function activate(novel: NovelExtensionApi): Promise<void> {

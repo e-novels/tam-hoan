@@ -5,6 +5,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const runScraperContractTests = require('./contract.test')
 const runCoreModulesTests = require('./core-modules.test')
+const runSearchBookChapterTests = require('./search-book-chapter.test')
 
 function readJsonFixture(root, filename) {
   const fixturePath = path.join(root, 'test', 'scraper', 'fixtures', filename)
@@ -118,6 +119,7 @@ module.exports = async function runScraperTests(root, manifest) {
   try {
     await Promise.all([smokeBundle('index.js'), smokeBundle('browser.js')])
     await runCoreModulesTests(root)
+    await runSearchBookChapterTests(root)
     console.log(`[${manifest.displayName}] Scraper profile tests passed`)
   } catch (error) {
     console.error(error)
