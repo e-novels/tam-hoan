@@ -4,6 +4,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const runScraperContractTests = require('./contract.test')
+const runCoreModulesTests = require('./core-modules.test')
 
 function readJsonFixture(root, filename) {
   const fixturePath = path.join(root, 'test', 'scraper', 'fixtures', filename)
@@ -83,7 +84,7 @@ module.exports = async function runScraperTests(root, manifest) {
     assert.deepEqual(logs, [`Activated ${manifest.name}`])
     assert.deepEqual(extension.extractArticleParagraphs(html, '.chapter-content'), [
       'First HTML fixture paragraph.',
-      'Second HTML fixture paragraph.'
+      'Second **HTML** fixture paragraph.'
     ])
     assert.deepEqual(
       extension.extractArticleParagraphs('<article class="chapter-content">One<br>Two</article>', '.chapter-content'),
@@ -116,6 +117,7 @@ module.exports = async function runScraperTests(root, manifest) {
 
   try {
     await Promise.all([smokeBundle('index.js'), smokeBundle('browser.js')])
+    await runCoreModulesTests(root)
     console.log(`[${manifest.displayName}] Scraper profile tests passed`)
   } catch (error) {
     console.error(error)
