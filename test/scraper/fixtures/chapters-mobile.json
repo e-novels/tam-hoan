@@ -1,0 +1,26 @@
+{
+  "view": "",
+  "data": [
+    {
+      "id": 397332,
+      "name": "Ăn mày hỏi mệnh",
+      "chap_number": "Q1 - Chương 01",
+      "alias_number": "q1--chuong-01",
+      "truyen_alias": "tang-phong"
+    },
+    {
+      "id": 397334,
+      "name": "Dê mập nên làm thịt",
+      "chap_number": "Q1 - Chương 02",
+      "alias_number": "q1--chuong-02",
+      "truyen_alias": "tang-phong"
+    },
+    {
+      "id": 449933,
+      "name": "Diện thánh (2)",
+      "chap_number": "Q2 - Chương 169",
+      "alias_number": "q2--chuong-169",
+      "truyen_alias": "tang-phong"
+    }
+  ]
+}
